@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sushi Zen Ristorante — Menu Digitale</title>
+  <meta name="theme-color" content="#f5f7f2" />
+  <style>
+    :root {
+      --bg: #f5f7f2;
+      --surface: #ffffff;
+      --sage: #6b8e78;
+      --sage-light: #e7efe8;
+      --gold: #a6853c;
+      --text: #1f2922;
+      --muted: #5c6b61;
+      --border: #dce4dc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 48px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 16px 14px;
+      text-align: center;
+    }
+
+    .brand-mark {
+      font-size: 12px;
+      letter-spacing: 0.28em;
+      color: var(--gold);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    header h1 {
+      font-size: 24px;
+      letter-spacing: 0.12em;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    header p {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Sticky Category Nav */
+    .cat-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 10px 12px;
+      scrollbar-width: none;
+    }
+
+    .cat-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-nav a {
+      display: inline-block;
+      padding: 7px 14px;
+      margin-right: 6px;
+      border-radius: 999px;
+      background: var(--sage-light);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .cat-nav a:active,
+    .cat-nav a.active {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    /* AYCE Summary Card */
+    .summary-card {
+      max-width: 680px;
+      margin: 16px auto 8px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(31, 41, 34, 0.05);
+      margin-left: 12px;
+      margin-right: 12px;
+    }
+
+    @media (min-width: 704px) {
+      .summary-card {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    .summary-title {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .price-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .price-box h3 {
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--sage);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding: 3px 0;
+    }
+
+    .price-row strong {
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .summary-note {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Menu Pages Container */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 8px 12px 0;
+    }
+
+    .page-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(31, 41, 34, 0.06);
+      scroll-margin-top: 62px;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 14px;
+      background: #fafbf9;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .page-num {
+      background: var(--sage-light);
+      color: var(--text);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    /* Ritaglio automatico bordi e barra laterale */
+    .img-frame {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #ffffff;
+      cursor: zoom-in;
+    }
+
+    .img-frame img {
+      display: block;
+      width: 103.5%;
+      max-width: none;
+      margin-left: -1.4%;
+      margin-top: -0.6%;
+      margin-bottom: -0.6%;
+      height: auto;
+      pointer-events: auto;
+      -webkit-user-drag: none;
+    }
+
+    /* Pagina 7 (IMG_5784.jpeg): nasconde la porzione inferiore duplicata di Sashimi */
+    .page-card.crop-bottom .img-frame img {
+      margin-bottom: -36%;
+    }
+
+    /* Lightbox Fullscreen */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(18, 22, 19, 0.96);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lb-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent);
+      z-index: 10;
+    }
+
+    .lb-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      width: 38px;
+      height: 38px;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .lb-img-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      padding: 56px 8px 64px;
+    }
+
+    .lb-crop {
+      max-width: 100%;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .lb-crop img {
+      display: block;
+      width: 103.5%;
+      max-width: none;
+      margin-left: -1.4%;
+      height: auto;
+    }
+
+    .lb-crop.crop-bottom img {
+      margin-bottom: -36%;
+    }
+
+    .lb-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      padding: 14px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
+      z-index: 10;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+
+  <header>
+    <div class="brand-mark">禪 • Ristorante Giapponese</div>
+    <h1>SUSHI ZEN</h1>
+    <p>Menu Digitale • Tocca una pagina per ingrandire</p>
+  </header>
+
+  <nav class="cat-nav" id="catNav">
+    <a href="#page-1">Prezzi</a>
+    <a href="#page-3">Antipasti</a>
+    <a href="#page-6">Nigiri</a>
+    <a href="#page-8">Sashimi</a>
+    <a href="#page-9">Carpaccio</a>
+    <a href="#page-10">Bignè & Hoso</a>
+    <a href="#page-12">Temaki</a>
+    <a href="#page-13">Uramaki</a>
+    <a href="#page-15">Barche</a>
+    <a href="#page-17">Primi</a>
+    <a href="#page-20">Secondi</a>
+    <a href="#page-22">Fritti</a>
+    <a href="#page-24">Teppanyaki</a>
+    <a href="#page-25">Dessert & Bevande</a>
+    <a href="#page-26">Vini & Amari</a>
+  </nav>
+
+  <section class="summary-card">
+    <div class="summary-title">All You Can Eat — Prezzo Fisso</div>
+    <div class="price-grid">
+      <div class="price-box">
+        <h3>Pranzo</h3>
+        <div class="price-row"><span>Lun – Ven</span><strong>€ 16,90</strong></div>
+        <div class="price-row"><span>Sab/Dom/Fest</span><strong>€ 18,90</strong></div>
+      </div>
+      <div class="price-box">
+        <h3>Cena</h3>
+        <div class="price-row"><span>Lun – Ven</span><strong>€ 26,90</strong></div>
+        <div class="price-row"><span>Sab/Dom/Fest</span><strong>€ 28,90</strong></div>
+      </div>
+    </div>
+    <div class="summary-note">
+      Bevande e dessert esclusi • Coperto € 1,00 • Metà prezzo bambini sotto i 120 cm
+    </div>
+  </section>
+
+  <main id="menuContainer"></main>
+
+  <footer>
+    <strong>Sushi Zen Ristorante</strong> • Menu digitale in sola lettura
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lb-top">
+      <span id="lbTitle">Pagina 1 / 26</span>
+      <button class="lb-btn" id="lbClose" aria-label="Chiudi">×</button>
+    </div>
+    <div class="lb-img-wrap" id="lbWrap">
+      <div class="lb-crop" id="lbCrop">
+        <img id="lbImg" src="" alt="Pagina Menu" />
+      </div>
+    </div>
+    <div class="lb-bottom">
+      <button class="lb-btn" id="lbPrev" aria-label="Precedente">‹</button>
+      <button class="lb-btn" id="lbNext" aria-label="Successiva">›</button>
+    </div>
+  </div>
+
+  <script>
+    const PAGES = [
+      { file: "IMG_5778.jpeg", title: "All You Can Eat — Prezzi" },
+      { file: "IMG_5779.jpeg", title: "Allergeni & Prodotti Surgelati" },
+      { file: "IMG_5780.jpeg", title: "Antipasti (01–08)" },
+      { file: "IMG_5781.jpeg", title: "Antipasti (09–16)" },
+      { file: "IMG_5782.jpeg", title: "Antipasti (17–24)" },
+      { file: "IMG_5783.jpeg", title: "Nigiri (25–31)" },
+      { file: "IMG_5784.jpeg", title: "Sushi Flame Speciale (32–37)", cropBottom: true },
+      { file: "IMG_5785.jpeg", title: "Sashimi (38–44)" },
+      { file: "IMG_5786.jpeg", title: "Carpaccio (45–48) & Gunkan (49–51)" },
+      { file: "IMG_5787.jpeg", title: "Bignè (52–55) & Hosomaki (56–59)" },
+      { file: "IMG_5788.jpeg", title: "Hosomaki (60–63) & Futomaki (64–67)" },
+      { file: "IMG_5789.jpeg", title: "Temaki (68–72)" },
+      { file: "IMG_5790.jpeg", title: "Uramaki (73–80)" },
+      { file: "IMG_5791.jpeg", title: "Uramaki (81–89)" },
+      { file: "IMG_5792.jpeg", title: "Barca (90–91) & Riso Venere (92–97)" },
+      { file: "IMG_5793.jpeg", title: "Uramaki Speciale (98–102)" },
+      { file: "IMG_5794.jpeg", title: "Lasagna Zen & Primi Piatti (103–110)" },
+      { file: "IMG_5795.jpeg", title: "Primi Piatti (111–119)" },
+      { file: "IMG_5796.jpeg", title: "Primi Piatti (120–127)" },
+      { file: "IMG_5797.jpeg", title: "Secondi Piatti (128–135)" },
+      { file: "IMG_5798.jpeg", title: "Secondi Piatti (136–143)" },
+      { file: "IMG_5799.jpeg", title: "Secondi Piatti & Fritto (144–151)" },
+      { file: "IMG_5800.jpeg", title: "Fritti & Griglia (152–159)" },
+      { file: "IMG_5801.jpeg", title: "Teppanyaki (160–164)" },
+      { file: "IMG_5802.jpeg", title: "Dessert & Bevande" },
+      { file: "IMG_5803.jpeg", title: "Amari, Liquori & Vini" }
+    ];
+
+    const container = document.getElementById("menuContainer");
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCrop = document.getElementById("lbCrop");
+    const lbTitle = document.getElementById("lbTitle");
+    let currentIndex = 0;
+
+    PAGES.forEach((p, idx) => {
+      const card = document.createElement("article");
+      card.className = "page-card" + (p.cropBottom ? " crop-bottom" : "");
+      card.id = `page-${idx + 1}`;
+      card.innerHTML = `
+        <div class="page-header">
+          <span>${p.title}</span>
+          <span class="page-num">${idx + 1} / ${PAGES.length}</span>
+        </div>
+        <div class="img-frame" data-index="${idx}">
+          <img src="${p.file}" alt="${p.title}" loading="${idx < 3 ? 'eager' : 'lazy'}" draggable="false" />
+        </div>
+      `;
+      card.querySelector(".img-frame").addEventListener("click", () => openLightbox(idx));
+      container.appendChild(card);
+    });
+
+    function openLightbox(idx) {
+      currentIndex = idx;
+      const p = PAGES[idx];
+      lbImg.src = p.file;
+      lbTitle.textContent = `${idx + 1} / ${PAGES.length} — ${p.title}`;
+      lbCrop.classList.toggle("crop-bottom", !!p.cropBottom);
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function changeSlide(dir) {
+      const next = (currentIndex + dir + PAGES.length) % PAGES.length;
+      openLightbox(next);
+    }
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", () => changeSlide(-1));
+    document.getElementById("lbNext").addEventListener("click", () => changeSlide(1));
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox || e.target.id === "lbWrap") closeLightbox();
+    });
+
+    // Swipe support on mobile
+    let touchStartX = 0;
+    lightbox.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lightbox.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 55) changeSlide(diff < 0 ? 1 : -1);
+    }, { passive: true });
+
+    // Disable drag & right-click on images
+    document.addEventListener("dragstart", (e) => {
+      if (e.target.tagName === "IMG") e.preventDefault();
+    });
+  </script>
+</body>
+</html>
